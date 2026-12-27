@@ -128,14 +128,14 @@ Re = ρ Um D / μ
    = 9
 ```
 
-A standard laminar entrance-length estimate gives:
+The laminar entrance length is estimated with the correlation of Durst et al. (2005), which remains valid at low Reynolds number:
 
 ```text
-Le / D ≈ 0.05 Re
-Le ≈ 0.045 m
+Le / D ≈ [0.619^1.6 + (0.0567 Re)^1.6]^(1/1.6)
+Le ≈ 0.087 m
 ```
 
-which corresponds to approximately **9% of the pipe length**.
+which corresponds to approximately **17% of the pipe length**. In the CFD solution the centerline velocity reaches 99% of its developed value at **x ≈ 0.085 m**, consistent with this estimate.
 
 ### Fully developed profile
 

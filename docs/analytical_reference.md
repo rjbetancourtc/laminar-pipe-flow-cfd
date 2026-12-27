@@ -38,20 +38,25 @@ This is a strongly laminar internal-flow condition.
 
 ## Entrance length
 
-A common estimate for laminar hydrodynamic entrance length is
+The laminar hydrodynamic entrance length is estimated with the correlation of Durst et al. (2005):
 
 ```text
-Le / D ≈ 0.05 Re
+Le / D ≈ [0.619^1.6 + (0.0567 Re)^1.6]^(1/1.6)
 ```
 
 which gives
 
 ```text
-Le ≈ 0.045 m
-Le / L ≈ 0.09
+Le / D ≈ 0.873
+Le ≈ 0.087 m
+Le / L ≈ 0.17
 ```
 
-Therefore, roughly the first 9 % of the pipe length is expected to be strongly influenced by inlet-profile development.
+The common estimate `Le / D ≈ 0.05 Re` neglects the constant term that dominates at low Reynolds number; at `Re = 9` it would give only 0.045 m.
+
+Therefore, roughly the first 17 % of the pipe length is expected to be influenced by inlet-profile development. In the CFD solution the centerline velocity reaches 99 % of its fully developed value (`2 Um`) at `x ≈ 0.085 m` ([`../data/axial_velocity.csv`](../data/axial_velocity.csv)), consistent with this estimate. The pressure gradient is fitted over `0.25 m < x < 0.45 m`, well downstream of this region.
+
+Reference: F. Durst, S. Ray, B. Ünsal, O. A. Bayoumi, "The Development Lengths of Laminar Pipe and Channel Flows", *Journal of Fluids Engineering* 127 (2005) 1154–1160.
 
 ## Fully developed velocity profile
 
