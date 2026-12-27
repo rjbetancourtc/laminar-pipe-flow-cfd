@@ -1,33 +1,28 @@
-OpenFOAM 12 — final mesh verification summary
+OpenFOAM 12 — final mesh verification summary (O-grid, n = 18)
 
 Mesh stats
-    points:           11233
-    faces:            76701
-    internal faces:   70059
-    cells:            33917
+    points:           150787
+    faces:            442260
+    internal faces:   432540
+    cells:            145800
     boundary patches: 3
 
 Cell types
-    prisms:        11092
-    tetrahedra:    22825
+    hexahedra:     145800
 
 Boundary topology
-    inlet:  518 faces
-    outlet: 578 faces
-    walls:  5546 faces
-    regions: 1
+    inlet:  1620 faces
+    outlet: 1620 faces
+    walls:  6480 faces
 
 Geometry
-    bounding box: (0 -0.04999998034 -0.04999999343) (0.5 0.04999980055 0.05)
-    max aspect ratio: 5.423210786
-    min cell volume: 3.559384885e-09 m3
-    max cell volume: 1.238282484e-06 m3
-    total volume: 0.00391265785 m3
-    max non-orthogonality: 58.55746463 deg
-    mean non-orthogonality: 14.98127609 deg
-    max skewness: 0.5418555496
-    minimum determinant: 0.05036120091
-    average determinant: 2.086295521
+    bounding box: (0 -0.05 -0.05) (0.5 0.05 0.05)
+    max aspect ratio: 5.28652311746
+    total volume: 0.00392200842364 m3
+    max non-orthogonality: 36.9964724453 deg
+    mean non-orthogonality: 5.75080430296 deg
+    max skewness: 0.513927045336
+    minimum determinant: 0.337080262233
 
 Result
-    Mesh OK
+    Mesh OK (also for n = 8 and n = 12)

@@ -1,40 +1,48 @@
-# Mesh Quality and Mesh Evolution
+# Mesh Quality and Mesh Independence
 
 ## Final mesh composition
 
-The final mesh contains a tetrahedral core and prism cells adjacent to the wall.
+The final mesh is a structured O-grid of hexahedra generated with `blockMesh`: a square core block and four outer blocks, refined towards the wall (`openfoam_case/system/blockMeshDict`, `n = 18`).
 
 | Quantity | Value |
 |---|---:|
-| Points | 11,233 |
-| Faces | 76,701 |
-| Internal faces | 70,059 |
-| Cells | 33,917 |
-| Tetrahedra | 22,825 |
-| Prisms | 11,092 |
-| Regions | 1 |
-| Boundary patches | 3 |
-
-The three patches are `inlet`, `outlet`, and `walls`.
+| Points | 150,787 |
+| Faces | 442,260 |
+| Internal faces | 432,540 |
+| Cells (all hexahedra) | 145,800 |
+| Boundary patches | 3 (`inlet`, `outlet`, `walls`) |
 
 ## Final quality metrics
 
 | Metric | Value |
 |---|---:|
-| Max aspect ratio | 5.4232 |
-| Max non-orthogonality | 58.557° |
-| Mean non-orthogonality | 14.981° |
-| Max skewness | 0.54186 |
-| Minimum determinant | 0.050361 |
-| Average determinant | 2.0863 |
-| Cells with determinant < 0.001 | 0 |
-| Min cell volume | 3.55938e-9 m³ |
-| Max cell volume | 1.23828e-6 m³ |
-| Total mesh volume | 3.91265785e-3 m³ |
+| Max aspect ratio | 5.2865 |
+| Max non-orthogonality | 36.996° |
+| Mean non-orthogonality | 5.751° |
+| Max skewness | 0.51393 |
+| Minimum determinant | 0.33708 |
+| Total mesh volume | 3.92200842e-03 m³ |
+| Difference from exact volume | 0.127 % |
 
-The final `checkMesh -allTopology -allGeometry` result is `Mesh OK`.
+`checkMesh -allTopology -allGeometry` reports `Mesh OK` for the three levels.
 
-## Mesh evolution
+## Mesh independence
+
+| n | Cells | SIMPLE iterations | dp/dx [Pa/m] | Error vs 3.2 Pa/m | Velocity L2 error |
+|---:|---:|---:|---:|---:|---:|
+| 8 | 12,800 | 146 | 3.2235 | +0.73 % | 0.99 % |
+| 12 | 43,200 | 260 | 3.2119 | +0.37 % | 0.44 % |
+| 18 | 145,800 | 530 | 3.2063 | +0.20 % | 0.19 % |
+
+Refinement ratio 1.5, gradient fitted over 0.25 m < x < 0.45 m. Observed order **1.78**, Richardson-extrapolated gradient **3.2011 Pa/m**, fine-grid GCI **0.21 %** (safety factor 1.25).
+
+Data: [`../data/mesh_independence.csv`](../data/mesh_independence.csv), [`../data/grid_convergence.csv`](../data/grid_convergence.csv).
+
+## Superseded tetrahedral meshes
+
+The previous version of this case used a tetrahedral/prism mesh (33,917 cells) and overpredicted the developed gradient by 6.2 %. With identical physics, schemes and solver settings, the structured mesh reduces that error to 0.20 %, so the discrepancy came from the mesh. That version is preserved in the Git history (commit `28deb98`).
+
+### Their evolution
 
 The mesh was improved through multiple states. The important observation is that simply increasing element count did not automatically improve the determinant criterion.
 
@@ -42,13 +50,13 @@ The mesh was improved through multiple states. The important observation is that
 |---|---:|---:|---:|---:|---:|---|
 | Initial | 4,882 | 4,882 | 0 | 39 | 0.5873 | failed one check |
 | Iteration 1 | 21,920 | 21,920 | 0 | 148 | 0.6674 | failed one check |
-| Final | 33,917 | 22,825 | 11,092 | 0 | 0.5419 | Mesh OK |
+| Last tetrahedral/prism mesh | 33,917 | 22,825 | 11,092 | 0 | 0.5419 | Mesh OK |
 
-The final mesh also improved geometric volume representation:
+The last of these meshes also improved geometric volume representation:
 
 ```text
 exact cylindrical volume = 3.926990817e-3 m³
-final mesh volume         = 3.912657850e-3 m³
+tet/prism volume          = 3.912657850e-3 m³
 relative difference       ≈ 0.3650 %
 ```
 

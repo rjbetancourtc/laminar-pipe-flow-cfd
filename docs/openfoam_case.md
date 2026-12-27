@@ -38,46 +38,32 @@ nu = 1.111111111111e-4 m²/s
 simulationType laminar
 ```
 
-`constant/polyMesh/` contains the final verified mesh.
+`constant/polyMesh/` is not stored: `blockMesh` generates it from `system/blockMeshDict`.
 
 ## Numerical controls: `system/`
 
+- `blockMeshDict` defines the structured O-grid; `n` and `nx` set the refinement level.
 - `controlDict` selects `foamRun` with `incompressibleFluid`.
 - `fvSchemes` contains the steady spatial discretization.
 - `fvSolution` defines linear solvers, SIMPLE controls, residual criteria, and relaxation.
 
-## Solution directories
+## Solution directory
 
-### `250/`
-
-Periodic output written at iteration 250.
-
-### `341/`
-
-Converged final solution written when SIMPLE residual control is satisfied at iteration 341.
-
-The public case includes the primary solution fields `U`, `p`, and `phi`.
-
-## Post-processing
-
-`postProcessing/` contains numerical patch integrals and averages for iteration 341:
-
-- inlet flow rate;
-- outlet flow rate;
-- inlet average `p` and `U`;
-- outlet average `p` and `U`.
-
-`results_basic.csv` consolidates the principal validation quantities in a compact machine-readable form.
-
-## Mesh hash reference
-
-`polyMesh.sha256.beforeBasicLaminar` contains the reference SHA-256 recorded for the mesh before the basic laminar solve.
+`530/` holds the converged `U` and `p` fields of the finest mesh (gzip-compressed; OpenFOAM and ParaView read them directly once `blockMesh` has been run).
 
 ## Rerunning the case
 
-To preserve the included converged output, work from a copy of the case. For a clean run from the initial condition, remove `250/` and `341/` in the working copy and execute:
+The full mesh study runs in `runs/`, without touching this directory:
 
 ```bash
+sh scripts/run_mesh_study.sh
+python3 scripts/postprocess.py
+```
+
+For a single run, work from a copy of the case, remove `530/` and execute:
+
+```bash
+blockMesh
 checkMesh -allTopology -allGeometry
 foamRun
 ```

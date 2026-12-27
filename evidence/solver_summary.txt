@@ -1,4 +1,4 @@
-OpenFOAM 12 — steady laminar solver summary
+OpenFOAM 12 — steady laminar solver summary (O-grid, n = 18)
 
 Model selection
     solver: incompressibleFluid
@@ -15,21 +15,25 @@ Algorithm
     consistent SIMPLE: yes
     non-orthogonal corrections: 2
 
-Final iteration: 341
+Final iteration: 530
 
 Final initial residuals
-    Ux = 5.9781205348e-10
-    Uy = 3.35248094736e-09
-    Uz = 9.98755391787e-09
-    p  = 2.89570284989e-09
+    Ux = 4.33261957071e-09
+    Uy = 9.8290588775e-09
+    Uz = 9.83625065357e-09
+    p  = 9.20667540646e-10
 
 Final continuity errors
-    local      = 1.94811470263e-11
-    global     = -9.53319049531e-14
-    cumulative = 4.78468553033e-06
+    local      = 2.48342325163e-12
+    global     = 5.85326974415e-13
+    cumulative = -5.02827347402e-08
 
 Execution time reported at convergence
-    19.740037 s
+    523.402306 s (serial)
 
 Result
-    SIMPLE solution converged in 341 iterations
+    SIMPLE solution converged in 530 iterations
+    n = 8: 146 iterations; n = 12: 260 iterations
+
+Build
+    Compiled from the official OpenFOAM-12 source, commit 0b487fc9 (g++ 13.3, -O2)

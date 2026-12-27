@@ -24,7 +24,7 @@ A verification-driven CFD case study for low-Reynolds-number internal flow, engi
   <img alt="OpenFOAM 12" src="https://img.shields.io/badge/OpenFOAM-12-005EB8?style=for-the-badge">
   <img alt="Flow regime" src="https://img.shields.io/badge/Flow-Laminar-00A6A6?style=for-the-badge">
   <img alt="Reynolds number" src="https://img.shields.io/badge/Reynolds-9-2E8B57?style=for-the-badge">
-  <img alt="Mesh" src="https://img.shields.io/badge/Mesh-33%2C917_cells-6A5ACD?style=for-the-badge">
+  <img alt="Mesh" src="https://img.shields.io/badge/Mesh-145%2C800_cells-6A5ACD?style=for-the-badge">
   <img alt="Validation" src="https://img.shields.io/badge/Validation-Hagen--Poiseuille-D97706?style=for-the-badge">
 </p>
 
@@ -43,14 +43,14 @@ A verification-driven CFD case study for low-Reynolds-number internal flow, engi
 <table>
 <tr>
 <td align="center"><b>Reynolds Number</b><br><br><font size="5"><b>9</b></font></td>
-<td align="center"><b>Final Mesh</b><br><br><font size="5"><b>33,917</b></font><br>cells</td>
-<td align="center"><b>SIMPLE Iterations</b><br><br><font size="5"><b>341</b></font></td>
-<td align="center"><b>Mass Error</b><br><br><font size="5"><b>5.10×10⁻¹⁰%</b></font></td>
+<td align="center"><b>Final Mesh</b><br><br><font size="5"><b>145,800</b></font><br>cells</td>
+<td align="center"><b>SIMPLE Iterations</b><br><br><font size="5"><b>530</b></font></td>
+<td align="center"><b>Mass Error</b><br><br><font size="5"><b>2.94×10⁻⁹%</b></font></td>
 </tr>
 <tr>
-<td align="center"><b>CFD U<sub>max</sub></b><br><br><b>0.0199034 m/s</b></td>
+<td align="center"><b>CFD centerline U</b><br><br><b>0.0199867 m/s</b></td>
 <td align="center"><b>Analytical U<sub>max</sub></b><br><br><b>0.0200000 m/s</b></td>
-<td align="center"><b>CFD dp/dx</b><br><br><b>3.3977 Pa/m</b></td>
+<td align="center"><b>CFD dp/dx</b><br><br><b>3.2063 Pa/m</b></td>
 <td align="center"><b>Analytical dp/dx</b><br><br><b>3.2000 Pa/m</b></td>
 </tr>
 </table>
@@ -213,15 +213,15 @@ pPa = ρ · pkinematic
 
 <table>
 <tr>
-<td align="center"><b>Points</b><br><br><b>11,233</b></td>
-<td align="center"><b>Cells</b><br><br><b>33,917</b></td>
-<td align="center"><b>Tetrahedra</b><br><br><b>22,825</b></td>
-<td align="center"><b>Prisms</b><br><br><b>11,092</b></td>
+<td align="center"><b>Points</b><br><br><b>150,787</b></td>
+<td align="center"><b>Cells</b><br><br><b>145,800</b></td>
+<td align="center"><b>Hexahedra</b><br><br><b>145,800</b></td>
+<td align="center"><b>Max aspect ratio</b><br><br><b>5.29</b></td>
 </tr>
 <tr>
-<td align="center"><b>Max non-orthogonality</b><br><br><b>58.557°</b></td>
-<td align="center"><b>Max skewness</b><br><br><b>0.5419</b></td>
-<td align="center"><b>Min determinant</b><br><br><b>0.05036</b></td>
+<td align="center"><b>Max non-orthogonality</b><br><br><b>36.996°</b></td>
+<td align="center"><b>Max skewness</b><br><br><b>0.5139</b></td>
+<td align="center"><b>Min determinant</b><br><br><b>0.33708</b></td>
 <td align="center"><b>Failed checks</b><br><br><b>0</b></td>
 </tr>
 </table>
@@ -231,7 +231,7 @@ pPa = ρ · pkinematic
 The final discretized volume is:
 
 ```text
-Vmesh = 3.912657850 × 10⁻³ m³
+Vmesh = 3.922008424 × 10⁻³ m³
 ```
 
 while the exact cylindrical fluid volume is:
@@ -240,19 +240,19 @@ while the exact cylindrical fluid volume is:
 VCAD = 3.926990817 × 10⁻³ m³
 ```
 
-The difference is approximately **0.365%**, consistent with geometric facetization of the circular surface.
+The difference is approximately **0.127%**, consistent with geometric facetization of the circular surface.
 
 <div align="center">
 
 <table>
 <tr>
 <td align="center" width="50%">
-<img src="figures/mesh_evolution.png" width="430"><br>
-<sub><b>Mesh evolution</b> — refinement history and removal of low-determinant cells.</sub>
+<img src="figures/mesh_sections.png" width="430"><br>
+<sub><b>Structured O-grid</b> — the three levels of the mesh study.</sub>
 </td>
 <td align="center" width="50%">
-<img src="figures/mesh_quality_evolution.png" width="430"><br>
-<sub><b>Mesh-quality evolution</b> — non-orthogonality, skewness and aspect ratio.</sub>
+<img src="figures/mesh_independence.png" width="430"><br>
+<sub><b>Mesh independence</b> — developed pressure gradient against the analytical value.</sub>
 </td>
 </tr>
 </table>
@@ -261,9 +261,23 @@ The difference is approximately **0.365%**, consistent with geometric facetizati
 
 ---
 
+## MESH INDEPENDENCE
+
+| n | Cells | SIMPLE iterations | dp/dx [Pa/m] | Error vs 3.2 Pa/m | Velocity L2 error |
+|---:|---:|---:|---:|---:|---:|
+| 8 | 12,800 | 146 | 3.2235 | +0.73 % | 0.99 % |
+| 12 | 43,200 | 260 | 3.2119 | +0.37 % | 0.44 % |
+| 18 | 145,800 | 530 | 3.2063 | +0.20 % | 0.19 % |
+
+Refinement ratio 1.5, gradient fitted over 0.25 m < x < 0.45 m. Observed order **1.78**, Richardson-extrapolated gradient **3.2011 Pa/m**, fine-grid GCI **0.21 %** (safety factor 1.25).
+
+The previous version of this case used a tetrahedral/prism mesh (33,917 cells) and overpredicted the developed gradient by 6.2 %. With identical physics, schemes and solver settings, the structured mesh reduces that error to 0.20 %, so the discrepancy came from the mesh. That version is preserved in the Git history (commit `28deb98`).
+
+---
+
 ## CONVERGENCE AND CONSERVATION
 
-The steady SIMPLE solution converged after **341 iterations**.
+The steady SIMPLE solution converged after **530 iterations** on the finest mesh.
 
 <div align="center">
 
@@ -285,7 +299,7 @@ The steady SIMPLE solution converged after **341 iterations**.
 The final flow-rate imbalance is approximately:
 
 ```text
-5.10 × 10⁻¹⁰ %
+2.94 × 10⁻⁹ %
 ```
 
 This provides an independent conservation check beyond algebraic residual convergence.
@@ -305,33 +319,33 @@ This provides an independent conservation check beyond algebraic residual conver
 </tr>
 <tr>
 <td>Volumetric flow rate</td>
-<td><b>7.84050081×10⁻⁵ m³/s</b></td>
+<td><b>7.84401685×10⁻⁵ m³/s</b></td>
 <td>7.85398163×10⁻⁵ m³/s</td>
 <td>Very close</td>
 </tr>
 <tr>
-<td>Maximum downstream velocity</td>
-<td><b>0.0199034 m/s</b></td>
+<td>Centerline velocity at x = 0.45 m</td>
+<td><b>0.0199867 m/s</b></td>
 <td>0.0200000 m/s</td>
-<td><b>-0.48%</b></td>
+<td><b>-0.07%</b></td>
 </tr>
 <tr>
 <td>Umax / Um</td>
-<td><b>1.9903</b></td>
+<td><b>1.9987</b></td>
 <td>2.0000</td>
 <td>Near parabolic limit</td>
 </tr>
 <tr>
 <td>Developed pressure gradient</td>
-<td><b>3.3977 Pa/m</b></td>
+<td><b>3.2063 Pa/m</b></td>
 <td>3.2000 Pa/m</td>
-<td><b>+6.18%</b></td>
+<td><b>+0.20%</b></td>
 </tr>
 <tr>
 <td>Total pressure drop</td>
-<td><b>1.89817 Pa</b></td>
+<td><b>1.8079 Pa</b></td>
 <td>1.6000 Pa</td>
-<td>Entrance region included</td>
+<td>Entrance region included; depends on the inlet cell size</td>
 </tr>
 </table>
 
@@ -362,9 +376,6 @@ The CFD pressure gradient downstream is close to theory, while the larger total 
 <div align="center">
 
 <table>
-<tr>
-</td>
-</tr>
 <tr>
 <td align="center">
 <img src="figures/longitudinal_velocity.png" width="430"><br>
@@ -417,7 +428,7 @@ The CFD pressure gradient downstream is close to theory, while the larger total 
 ### Numerical verification
 
 - Mesh-quality assessment
-- Iterative mesh improvement
+- Three-level mesh-independence study
 - Residual tracking
 - Conservation checks
 - Pressure-field interpretation
@@ -452,10 +463,14 @@ Confidence comes from a hierarchy of independent checks:
 
 
 
-## REGENERATE VALIDATION PLOTS
+## REPRODUCE THE STUDY
 
-The repository includes a lightweight Python script that regenerates the main engineering plots directly from the stored CSV files.
+With OpenFOAM 12 sourced, and Python 3 with `numpy`, `scipy` and `matplotlib`:
 
+```bash
+sh scripts/run_mesh_study.sh       # n = 8, 12, 18 → runs/   (about 10 min in serial)
+python3 scripts/postprocess.py     # regenerates data/ and figures/
+```
 
 ---
 

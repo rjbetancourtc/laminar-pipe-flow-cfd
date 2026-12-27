@@ -1,0 +1,4 @@
+mesh,n,cells,simple_iterations,developed_gradient_Pa_m,gradient_error_percent,velocity_L2_error_percent,Umax_cell_m_s
+O-grid hexahedra n=8,8,12800,146,3.223466,0.7333,0.9896,0.01984308
+O-grid hexahedra n=12,12,43200,260,3.211930,0.3728,0.4381,0.01992562
+O-grid hexahedra n=18,18,145800,530,3.206336,0.1980,0.1949,0.01996377

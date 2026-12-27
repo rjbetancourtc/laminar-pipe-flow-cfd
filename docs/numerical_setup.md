@@ -81,6 +81,6 @@ surface-normal gradient: corrected
 
 ## Iteration control
 
-The case sets a large maximum `endTime = 5000` for the steady iteration counter, but convergence control terminates the solution earlier. The converged solution is reached at iteration 341.
+The case sets a large maximum `endTime = 5000` for the steady iteration counter, but convergence control terminates the solution earlier. The converged solution is reached at iteration 146, 260 and 530 for n = 8, 12 and 18.
 
-A periodic state is written at iteration 250 because `writeInterval = 250`.
+Periodic states are written every 250 iterations because `writeInterval = 250`.
