@@ -1,0 +1,6 @@
+metric,value,units
+refinement_ratio,1.5,-
+observed_order,1.7848,-
+richardson_gradient,3.201069,Pa/m
+gci_fine,0.2054,%
+hagen_poiseuille_gradient,3.200000,Pa/m

@@ -12,7 +12,15 @@ Iteration-by-iteration residual and continuity history reconstructed from the so
 
 ### `data/mesh_iteration_history.csv`
 
-Mesh statistics and quality metrics for the initial mesh, first refinement, and final mesh.
+Statistics of the superseded tetrahedral/prism meshes, kept for reference.
+
+### `data/mesh_independence.csv`
+
+Cells, iterations, developed gradient and errors for the three structured meshes.
+
+### `data/grid_convergence.csv`
+
+Observed order, Richardson-extrapolated gradient and GCI.
 
 ### `data/boundary_patches.csv`
 
@@ -60,5 +68,7 @@ The `figures/` directory includes:
 - axial velocity development;
 - solver residual history;
 - continuity history;
-- mesh evolution;
-- mesh quality evolution.
+- mesh sections and mesh independence;
+- evolution and quality of the superseded tetrahedral/prism meshes.
+
+All current data and figures are produced by `scripts/postprocess.py`, except the two superseded-mesh figures and `mesh_iteration_history.csv`.
